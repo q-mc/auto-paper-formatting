@@ -47,9 +47,13 @@ auto-paper-formatting/
 
 ## 安装
 
-### 方式一：放入豆包用户技能目录
+### 方式一：从 GitHub 克隆
 
-将整个 `auto-paper-formatting` 文件夹复制到：
+```powershell
+git clone https://github.com/q-mc/auto-paper-formatting.git
+```
+
+然后把克隆目录复制或软链接到豆包用户技能目录：
 
 ```text
 Windows:
@@ -60,14 +64,6 @@ macOS/Linux:
 ```
 
 重启豆包或重新加载技能后，在对话中上传论文并说“使用自动排版”即可。
-
-### 方式二：从 GitHub 克隆
-
-```powershell
-git clone https://github.com/q-mc/auto-paper-formatting.git
-```
-
-然后把克隆目录复制或软链接到上述 `.user_skills` 目录。
 
 ### Python 依赖
 
