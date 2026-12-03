@@ -1,0 +1,10 @@
+[
+  {
+    "id": "E001",
+    "marker": "@@MATH:E001@@",
+    "latex": "\\frac{-b\\pm\\sqrt{b^2-4ac}}{2a}",
+    "mode": "display",
+    "number": "(1)",
+    "location": "正文二次方程求根公式位置"
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0",
+  "journal": {
+    "name": "示例期刊名称",
+    "source_urls": ["https://example.org/author-guidelines"],
+    "retrieved_at": "2026-12-03T19:00:00+08:00",
+    "notes": "示例配置；实际使用时必须替换为官方投稿指南或用户模板中的参数。"
+  },
+  "page": {
+    "width_cm": 21.0,
+    "height_cm": 29.7,
+    "orientation": "portrait",
+    "margin_top_cm": 2.54,
+    "margin_bottom_cm": 2.54,
+    "margin_left_cm": 3.17,
+    "margin_right_cm": 3.17,
+    "header_distance_cm": 1.5,
+    "footer_distance_cm": 1.75
+  },
+  "styles": {
+    "normal": {
+      "font_cn": "宋体",
+      "font_en": "Times New Roman",
+      "size_pt": 12,
+      "line_spacing": 1.5,
+      "space_before_pt": 0,
+      "space_after_pt": 0,
+      "alignment": "justify",
+      "first_line_chars": 2
+    },
+    "title": {
+      "font_cn": "黑体",
+      "font_en": "Times New Roman",
+      "size_pt": 18,
+      "bold": true,
+      "alignment": "center",
+      "line_spacing": 1.5,
+      "space_before_pt": 12,
+      "space_after_pt": 12
+    },
+    "heading1": {
+      "font_cn": "黑体",
+      "font_en": "Times New Roman",
+      "size_pt": 14,
+      "bold": true,
+      "alignment": "left",
+      "line_spacing": 1.5,
+      "space_before_pt": 12,
+      "space_after_pt": 6
+    },
+    "caption": {
+      "font_cn": "宋体",
+      "font_en": "Times New Roman",
+      "size_pt": 10.5,
+      "alignment": "center",
+      "line_spacing": 1.25
+    },
+    "reference": {
+      "font_cn": "宋体",
+      "font_en": "Times New Roman",
+      "size_pt": 10.5,
+      "line_spacing": 1.25,
+      "first_line_chars": 0,
+      "hanging_indent_chars": 2
+    }
+  },
+  "paragraph_rules": {
+    "title": {"max_index": 4},
+    "abstract": ["^摘\\s*要[:：]?", "^Abstract\\b"],
+    "keywords": ["^关\\s*键\\s*词[:：]?", "^Key\\s*words?\\b"],
+    "heading1": ["^第[一二三四五六七八九十百零0-9]+[章部分]", "^\\d+\\s+[^\\d]"],
+    "heading2": ["^\\d+\\.\\d+\\s+"],
+    "heading3": ["^\\d+\\.\\d+\\.\\d+\\s+"],
+    "caption": ["^(图|表|Fig\\.?|Figure|Table)\\s*\\d+"],
+    "reference": ["^参考文献\\s*$", "^References\\s*$"]
+  },
+  "role_overrides": {},
+  "figures": {
+    "max_width_cm": 14.5,
+    "max_height_cm": 20.0,
+    "center": true,
+    "keep_ratio": true,
+    "shrink_only": true
+  },
+  "tables": {"center": true, "apply_cell_font": true},
+  "formulas": {
+    "engine": "MathType",
+    "insert_mode": "toggle_tex",
+    "marker_prefix": "@@MATH:",
+    "display_numbering": "right",
+    "require_mathType": true
+  }
+}

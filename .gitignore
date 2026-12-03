@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.bak
+*.docx
+*.doc
+*.pdf
+*.jsonl
+!assets/*.example.jsonl
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

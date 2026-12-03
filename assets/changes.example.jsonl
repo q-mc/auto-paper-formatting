@@ -1,0 +1,3 @@
+{"id":"F001","category":"page_setup","location":"section:0","before":"A4 页边距不统一","after":"按配置统一为 A4 与指定页边距","reason":"按期刊格式要求统一页面","status":"applied"}
+{"id":"G001","category":"grammar","location":"paragraph:18","before":"通过实验结果表明，该方法有效的提高了系统稳定性。","after":"实验结果表明，该方法有效提高了系统稳定性。","reason":"修正主语残缺和助词误用","status":"applied"}
+{"id":"E001","category":"formula_mathType","location":"paragraph:21","before":"@@MATH:E001@@","after":"MathType 展示公式","reason":"按用户要求使用 MathType 插入","status":"manual_check_required"}

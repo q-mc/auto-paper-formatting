@@ -1,0 +1,558 @@
+{
+  "schema_version": "1.0",
+  "updated_at": "2026-12-03T20:12:00+08:00",
+  "selection": {
+    "max_options": 4,
+    "instruction": "论文上传并完成结构检查后，若用户未指定期刊，必须先用 journal_library.py select-options 生成候选，再通过 interaction.ask 弹出选择窗口；用户输入其他期刊时，按 journal-research.md 联网核实并新增条目。",
+    "do_not_fabricate": "数据库中 verification_status 非 official_page_fetched 的条目只表示已检索到官方来源摘要，执行排版前仍应重新抓取官方指南或模板；无法核实的参数不得写入最终配置。"
+  },
+  "journals": [
+    {
+      "id": "ieee-tpel",
+      "name": "IEEE Transactions on Power Electronics",
+      "short_name": "IEEE TPEL",
+      "publisher": "IEEE Power Electronics Society",
+      "disciplines": ["电力电子", "功率变换", "电机驱动", "新能源变换"],
+      "region": "国际",
+      "aliases": ["TPEL", "IEEE电力电子学报", "IEEE Trans Power Electron"],
+      "official_guide_url": "https://www.ieee-pels.org/wp-content/uploads/2025/07/REV-2025-TPEL-Guidelines-for-Manuscript-Submission.pdf",
+      "template_url": "https://template-selector.ieee.org/",
+      "source_urls": [
+        "https://www.ieee-pels.org/wp-content/uploads/2025/07/REV-2025-TPEL-Guidelines-for-Manuscript-Submission.pdf",
+        "https://www.ieee-pels.org/publications/transactions-on-power-electronics/",
+        "https://template-selector.ieee.org/"
+      ],
+      "retrieved_at": "2026-12-03T19:56:00+08:00",
+      "verification_status": "official_page_fetched",
+      "requirements": {
+        "paper_size": "Letter 或 A4",
+        "columns": 2,
+        "line_spacing": "single",
+        "page_numbers": false,
+        "line_numbers": false,
+        "cover_page": false,
+        "author_block": "标题下方保留全部作者署名、单位和机构邮箱；初稿不要求作者简介和照片。",
+        "abstract": "150-200 词，单段，自包含，不含缩写、脚注、参考文献、展示公式或表格。",
+        "keywords": "IEEE Index Terms，按模板要求排列。",
+        "references": "IEEE 方括号顺序编码制，单独成节；正文引用编号与文献列表对应。",
+        "figures": "图片应高清；最终双栏版式中图内文字至少约 8 pt；不得仅靠颜色区分信息。",
+        "tables": "可穿插正文并附题注；优先使用 IEEE 模板表格样式。",
+        "fonts": "推荐 Times Roman、Helvetica/Arial、Symbol；英文投稿正文必须为可接受英语。",
+        "math": "本技能要求公式优先使用 MathType；若环境缺失，报告标记人工处理，不得用 OMML/图片冒充。",
+        "length": "Regular paper 无固定页数上限；Letter 最终含参考文献不超过 4 页。",
+        "note": "TPEL 2025 指南未逐项规定全部字号；IEEE Transactions 通用保守默认值为标题24pt、作者11pt、摘要/关键词9pt、正文/公式10pt、题注/表格/参考文献8pt，正式投稿以 Template Selector 最新 TPEL 模板复核。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.0, "margin_bottom_cm": 2.0, "margin_left_cm": 1.8, "margin_right_cm": 1.8, "columns": 2, "column_space_cm": 0.65, "clear_headers_footers": true},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10, "line_spacing": 1.0, "alignment": "justify", "first_line_chars": 2},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 24, "bold": true, "alignment": "center", "line_spacing": 1.0},
+          "author": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 11, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "line_spacing": 1.0, "first_line_chars": 0},
+          "keywords": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "line_spacing": 1.0, "first_line_chars": 0},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 10, "bold": true, "alignment": "center", "line_spacing": 1.0},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 10, "bold": true, "alignment": "left", "line_spacing": 1.0},
+          "heading3": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 10, "bold": true, "italic": true, "alignment": "left", "line_spacing": 1.0},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8, "alignment": "center", "line_spacing": 1.0},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8, "line_spacing": 1.0, "hanging_indent_chars": 2},
+          "table": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8, "alignment": "center"},
+          "formula": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10, "alignment": "center"}
+        },
+        "figures": {"max_width_cm": 8.2, "max_height_cm": 22.0, "center": true, "keep_ratio": true, "shrink_only": true},
+        "tables": {"center": true, "apply_cell_font": true},
+        "formulas": {"engine": "MathType", "require_mathType": true}
+      },
+      "manual_review": ["正式投稿前从 IEEE Template Selector 下载 TPEL 官方 Word/LaTeX 模板复核。", "中文毕业论文需英译并删除封面、声明、目录、致谢等非投稿内容。", "本机无 MathType 时公式必须人工转换。"]
+    },
+    {
+      "id": "ieee-access",
+      "name": "IEEE Access",
+      "short_name": "IEEE Access",
+      "publisher": "IEEE",
+      "disciplines": ["综合工程", "计算机", "电子信息", "能源", "人工智能"],
+      "region": "国际",
+      "aliases": ["IEEE Access 期刊"],
+      "official_guide_url": "https://ieeeaccess.ieee.org/authors/submission-guidelines/",
+      "template_url": "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/authoring-tools-and-templates/tools-for-ieee-authors/ieee-article-templates/templates-for-ieee-access/",
+      "source_urls": [
+        "https://ieeeaccess.ieee.org/authors/submission-guidelines/",
+        "https://ieeeaccess.ieee.org/wp-content/uploads/2025/09/IEEE-Access-Submission-Checklist.pdf",
+        "https://ieeeaccess.ieee.org/guide-for-authors/preparing-your-article/"
+      ],
+      "retrieved_at": "2026-12-03T20:09:00+08:00",
+      "verification_status": "official_page_fetched",
+      "requirements": {
+        "columns": 2,
+        "line_spacing": "single",
+        "template": "必须使用 IEEE Access 要求的 Word 或 LaTeX 模板；提交 Word/LaTeX 源文件和 PDF，内容须一致，单文件不超过 40MB。",
+        "author": "所有作者须出现在源文件和 PDF 中；投稿作者需有公开 ORCID；所有作者短简介放在参考文献之后。",
+        "keywords": "投稿系统中至少选择 3 个、最多 10 个关键词。",
+        "references": "IEEE 风格，引用须准确且不得包含无关或已撤稿文献。",
+        "figures": "图表清晰，缩写首次出现时定义；图片和表格按模板插入。",
+        "language": "标准英语，语法差可能直接拒稿。",
+        "length": "无固定页数限制，但建议不超过 20 页；超过 20 页会进入初审编辑审查。",
+        "ai_policy": "AI 生成文本须在致谢中披露，并在使用 AI 生成文本的章节引用对应 AI 系统。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 1.8, "margin_bottom_cm": 1.8, "margin_left_cm": 1.8, "margin_right_cm": 1.8, "columns": 2, "column_space_cm": 0.65},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10, "line_spacing": 1.0, "alignment": "justify"},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 24, "bold": true, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "line_spacing": 1.0},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 10, "bold": true, "alignment": "center"},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 10, "bold": true, "alignment": "left"},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8, "hanging_indent_chars": 2}
+        },
+        "figures": {"max_width_cm": 8.2, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["下载 IEEE Access 官方模板并核对作者简介、ORCID、AI 披露和投稿系统关键词。"]
+    },
+    {
+      "id": "ieee-transactions-family",
+      "name": "IEEE Transactions 系列（TIE/TII/TPEL 等）",
+      "short_name": "IEEE Transactions 通用",
+      "publisher": "IEEE",
+      "disciplines": ["电气工程", "电子信息", "计算机", "自动化", "能源"],
+      "region": "国际",
+      "aliases": ["IEEE TIE", "IEEE TII", "IEEE Transactions on Industrial Electronics", "IEEE Transactions on Industrial Informatics", "IEEE 汇刊"],
+      "official_guide_url": "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/authoring-tools-and-templates/tools-for-ieee-authors/ieee-article-templates/",
+      "template_url": "https://template-selector.ieee.org/",
+      "source_urls": [
+        "https://journals.ieeeauthorcenter.ieee.org/create-your-ieee-journal-article/authoring-tools-and-templates/tools-for-ieee-authors/ieee-article-templates/",
+        "https://template-selector.ieee.org/"
+      ],
+      "retrieved_at": "2026-12-03T20:09:00+08:00",
+      "verification_status": "official_template_selector",
+      "requirements": {
+        "template": "必须通过 IEEE Template Selector 选择具体期刊并下载对应 Word/LaTeX 模板；不同 Transactions 的字号、摘要、页数和作者简介要求可能不同。",
+        "layout": "多数 IEEE Transactions 投稿稿采用双栏、单倍行距；最终以具体期刊指南为准。",
+        "references": "IEEE 方括号顺序编码制。",
+        "figures": "图内文字应清晰可读，通常建议最终印刷尺寸约 8-10 pt；坐标轴使用文字和单位，不只写单位。",
+        "language": "英文投稿须使用可接受的学术英语。",
+        "math": "公式可使用期刊模板支持的可编辑公式；本技能仍优先按用户要求走 MathType。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 1.8, "margin_bottom_cm": 1.8, "margin_left_cm": 1.8, "margin_right_cm": 1.8, "columns": 2, "column_space_cm": 0.65},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10, "line_spacing": 1.0, "alignment": "justify"},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 24, "bold": true, "alignment": "center"},
+          "author": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 11, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "line_spacing": 1.0},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 10, "bold": true, "alignment": "center"},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 10, "bold": true, "alignment": "left"},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8, "hanging_indent_chars": 2}
+        },
+        "figures": {"max_width_cm": 8.2, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["选择具体 TIE/TII/TPEL 等期刊后，必须重新抓取该刊指南并下载官方模板；本条目只作为 IEEE 家族保守默认。"]
+    },
+    {
+      "id": "elsevier-applied-energy",
+      "name": "Applied Energy",
+      "short_name": "Applied Energy",
+      "publisher": "Elsevier",
+      "disciplines": ["能源", "电力系统", "新能源", "热管理", "低碳系统"],
+      "region": "国际",
+      "aliases": ["Applied Energy 期刊", "APEN"],
+      "official_guide_url": "https://www.elsevier.com/journals/applied-energy/0306-2619/guide-for-authors",
+      "template_url": "https://www.elsevier.com/journals/applied-energy/0306-2619/guide-for-authors",
+      "source_urls": ["https://www.elsevier.com/journals/applied-energy/0306-2619/guide-for-authors"],
+      "retrieved_at": "2026-12-03T20:09:00+08:00",
+      "verification_status": "official_search_snippet",
+      "requirements": {
+        "title_page": "标题简洁，避免缩写和公式；作者姓名、单位、完整邮政地址和通讯作者邮箱须清楚。",
+        "abstract": "按 Elsevier 指南提供简洁、事实性摘要；具体词数和结构以官方 GFA 为准。",
+        "keywords": "摘要后提供关键词，数量以期刊指南为准。",
+        "references": "正文引用与文献列表对应；Elsevier 多数期刊采用顺序编码或作者-年份体系，具体以该刊 GFA 为准。",
+        "figures_tables": "图表须清晰、可编辑，图题和表题按期刊要求放置；图片分辨率和色彩模式以 GFA 为准。",
+        "language": "优秀英语，原创且未一稿多投。",
+        "note": "本次自动抓取仅返回页面框架，执行排版前必须重新打开官方 GFA 核对摘要词数、参考文献样式、图片分辨率和模板。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.5, "margin_bottom_cm": 2.5, "margin_left_cm": 2.5, "margin_right_cm": 2.5, "columns": 1},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 11, "line_spacing": 1.5, "alignment": "justify"},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 18, "bold": true, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10, "line_spacing": 1.25},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 13, "bold": true},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 12, "bold": true},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
+        },
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["重新抓取 Elsevier GFA；按官方模板核对摘要、关键词、参考文献和图片要求。"]
+    },
+    {
+      "id": "springer-applied-intelligence",
+      "name": "Applied Intelligence",
+      "short_name": "Applied Intelligence",
+      "publisher": "Springer Nature",
+      "disciplines": ["人工智能", "机器学习", "智能系统", "模式识别"],
+      "region": "国际",
+      "aliases": ["APIN", "Applied Intelligence Springer"],
+      "official_guide_url": "https://www.springer.com/journal/10489/submission-guidelines/",
+      "template_url": "https://www.springer.com/journal/10489/submission-guidelines/",
+      "source_urls": [
+        "https://www.springer.com/journal/10489/submission-guidelines/",
+        "https://www.springer.com/computer/ai/journal/10489"
+      ],
+      "retrieved_at": "2026-12-03T20:09:00+08:00",
+      "verification_status": "official_search_snippet",
+      "requirements": {
+        "author_information": "提供作者姓名、单位、城市、国家、通讯作者有效邮箱；可选 16 位 ORCID。",
+        "abstract": "按 Springer 期刊指南准备摘要和关键词；具体词数以官方投稿指南为准。",
+        "references": "使用 Springer 期刊指定参考文献样式，通常按正文引用顺序编号。",
+        "figures_tables": "图表清晰，图题表题完整；最终格式以 Springer 模板和投稿系统要求为准。",
+        "ai_policy": "大语言模型不满足作者资格；AI 辅助写作或编辑须按期刊要求披露和说明。",
+        "note": "页面存在 Cookie 墙，执行前应重新抓取或由用户提供官方模板。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.5, "margin_bottom_cm": 2.5, "margin_left_cm": 2.5, "margin_right_cm": 2.5, "columns": 1},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 11, "line_spacing": 1.5, "alignment": "justify"},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 18, "bold": true, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10, "line_spacing": 1.25},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 13, "bold": true},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 12, "bold": true},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
+        },
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["重新抓取 Springer 投稿指南；下载期刊模板并核对参考文献、摘要和 AI 披露。"]
+    },
+    {
+      "id": "nature-communications",
+      "name": "Nature Communications",
+      "short_name": "Nat Commun",
+      "publisher": "Nature Portfolio",
+      "disciplines": ["综合自然科学", "工程", "材料", "能源", "生命科学"],
+      "region": "国际",
+      "aliases": ["Nature Comm", "自然通讯"],
+      "official_guide_url": "https://www.nature.com/ncomms/submit/article",
+      "template_url": "https://www.nature.com/ncomms/submit/how-to-submit",
+      "source_urls": [
+        "https://www.nature.com/documents/ncomms-submission-guide.pdf",
+        "https://www.nature.com/ncomms/submit/article",
+        "https://www.nature.com/ncomms/submit/how-to-submit"
+      ],
+      "retrieved_at": "2026-12-03T20:09:00+08:00",
+      "verification_status": "official_search_snippet",
+      "requirements": {
+        "initial_submission": "初稿格式相对灵活，不要求固定结构或特定版式；修改稿会收到详细格式要求。",
+        "abstract": "约 150 词，不含参考文献。",
+        "main_text": "Article 正文通常不超过 5000 词，展示项（图、表）不超过 10 个。",
+        "methods": "Methods 通常不超过 3000 词，须包含可重复实验所需信息。",
+        "references": "通常建议不超过 70 条；每个编号只对应一篇文献，参考文献须含文章标题。",
+        "figure_legends": "每个图注通常不超过 350 词。",
+        "order": "标题、摘要、引言、结果、讨论、方法、参考文献、尾注、图注、表格。",
+        "note": "官方 PDF 禁止自动抓取，以下参数来自官方搜索摘要；执行前应通过浏览器或用户下载的 PDF 复核。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.5, "margin_bottom_cm": 2.5, "margin_left_cm": 2.5, "margin_right_cm": 2.5, "columns": 1},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 11, "line_spacing": 1.5, "alignment": "justify"},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 18, "bold": true, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10, "line_spacing": 1.25},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 13, "bold": true},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 12, "bold": true},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
+        },
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["Nature 系列初稿不建议直接套用固定双栏模板；正式修改稿须按编辑要求排版。"]
+    },
+    {
+      "id": "nature-scientific-reports",
+      "name": "Scientific Reports",
+      "short_name": "Sci Rep",
+      "publisher": "Nature Portfolio",
+      "disciplines": ["综合自然科学", "工程", "材料", "能源", "生命科学"],
+      "region": "国际",
+      "aliases": ["Scientific Reports 期刊", "科学报告"],
+      "official_guide_url": "https://www.nature.com/srep/author-instructions/submission-guidelines",
+      "template_url": "https://www.nature.com/srep/author-instructions/submission-guidelines",
+      "source_urls": ["https://www.nature.com/srep/author-instructions/submission-guidelines"],
+      "retrieved_at": "2026-12-03T20:10:00+08:00",
+      "verification_status": "official_page_fetched",
+      "requirements": {
+        "title": "标题不超过 20 词，使用单句准确描述主要信息，避免双关和俚语。",
+        "abstract": "不超过 200 词，单段、非结构化，不含参考文献或图。",
+        "main_text": "正文建议不超过 4500 词，不含摘要、方法、参考文献和图注；文章理想排版页数不超过 11 页。",
+        "references": "建议不超过 60 条；Nature 顺序数字方括号样式，每个编号只对应一篇文献。",
+        "display_items": "图和表合计不超过 8 个；表格须为可编辑格式，不能以图片代替。",
+        "revised_manuscript": "修改稿正文使用单栏、不两端对齐；页脚用阿拉伯数字编页码；正文使用 Computer Modern，希腊字符使用 symbols 字体。",
+        "figures": "修改稿须单独上传图片；最终数字图片尽量 300 DPI；线条图优先 EPS/AI 矢量格式。",
+        "figure_legends": "每个图注不超过 350 词。",
+        "mandatory_statements": "须包含作者贡献、数据可用性、利益冲突等声明；不使用脚注。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.5, "margin_bottom_cm": 2.5, "margin_left_cm": 2.5, "margin_right_cm": 2.5, "columns": 1},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 11, "line_spacing": 1.5, "alignment": "left"},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 18, "bold": true, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10, "line_spacing": 1.25},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 13, "bold": true},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 12, "bold": true},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
+        },
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["初稿可将图文合并为不超过 3MB 的单文件；修改稿需按单栏、页码和独立图片要求重新整理。"]
+    },
+    {
+      "id": "mdpi-energies",
+      "name": "Energies",
+      "short_name": "Energies",
+      "publisher": "MDPI",
+      "disciplines": ["能源", "电力", "新能源", "热工", "储能"],
+      "region": "国际",
+      "aliases": ["MDPI Energies", "Energies MDPI"],
+      "official_guide_url": "https://www.mdpi.com/journal/energies/instructions",
+      "template_url": "https://www.mdpi.com/journal/energies/instructions",
+      "source_urls": ["https://www.mdpi.com/journal/energies/instructions"],
+      "retrieved_at": "2026-12-03T20:10:00+08:00",
+      "verification_status": "official_page_fetched",
+      "requirements": {
+        "initial_submission": "接受 free format 初稿，但必须包含作者信息、摘要、关键词、引言、材料与方法、结果、结论、图表及题注、基金、作者贡献、利益冲突等部分；修改稿阶段须按模板排版。",
+        "abstract": "约 200 词以内，单段，可采用无标题结构化摘要风格：背景、方法、结果、结论。",
+        "keywords": "3-10 个关键词。",
+        "references": "按正文出现顺序编号，正文使用方括号 [1]、[1-3] 或 [1,3]；参考文献须含作者、题名、刊名/书名、年份、卷期和页码，DOI 鼓励但不强制。",
+        "figures": "图片尽量不低于 600 dpi，推荐 PNG/JPEG/TIFF，RGB 8-bit；图中通常使用英文；图片须在首次引用附近插入并按出现顺序编号。",
+        "tables": "表格列须有解释性标题；小字体不得小于 8 pt；使用 Word 表格功能，不把表格做成图片。",
+        "file_size": "所有文件总数据不超过 120MB。",
+        "sections": "研究论文通常含 Front matter、Introduction、Materials and Methods、Results、Discussion、Conclusions、Back matter。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.2, "margin_bottom_cm": 2.2, "margin_left_cm": 2.2, "margin_right_cm": 2.2, "columns": 1},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5, "line_spacing": 1.25, "alignment": "justify"},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 18, "bold": true, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9.5, "line_spacing": 1.15},
+          "keywords": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9.5},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 12, "bold": true},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 11, "bold": true},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8.5},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8.5, "hanging_indent_chars": 2},
+          "table": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8.5}
+        },
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["修改稿阶段下载 MDPI Energies Word 模板并按模板重排；图片分辨率和参考文献样式需逐项核对。"]
+    },
+    {
+      "id": "jeit",
+      "name": "电子与信息学报",
+      "short_name": "电子与信息学报",
+      "publisher": "中国科学院空天信息创新研究院、国家自然科学基金委员会信息科学部",
+      "disciplines": ["电子信息", "通信", "信号处理", "计算机", "人工智能"],
+      "region": "中国",
+      "aliases": ["JEIT", "电子与信息学报 2026"],
+      "official_guide_url": "https://jeit.ac.cn/news/zhinan.htm",
+      "template_url": "https://jeit.ac.cn/news/journalAbout.htm",
+      "source_urls": [
+        "https://jeit.ac.cn/fileDZYXXXB_ONLY/cms/news/info/2025/12/3b9530d26b1f4513bae0d551bf0d56a5/%E3%80%8A%E7%94%B5%E5%AD%90%E4%B8%8E%E4%BF%A1%E6%81%AF%E5%AD%A6%E6%8A%A5%E3%80%8B%E6%8A%95%E7%A8%BF%E9%A1%BB%E7%9F%A5%202026.pdf",
+        "https://jeit.ac.cn/news/journalAbout.htm",
+        "https://jeit.ac.cn/news/zhinan.htm"
+      ],
+      "retrieved_at": "2026-12-03T20:10:00+08:00",
+      "verification_status": "official_page_fetched",
+      "requirements": {
+        "file_format": "Word 文档，单栏，5 号字，两端对齐。",
+        "fonts": "中文宋体、单倍行距；英文 Euclid，行距 16 磅；中文标点全角，外文标点半角。",
+        "structure": "标题、摘要、关键词、引言、正文、结束语、参考文献、作者简介；另需英文标题、摘要、关键词、作者单位和姓名拼音。",
+        "abstract": "中文摘要按目的、方法、结果、结论组织，一般不分段；2025 年起英文长摘要要求 800-1200 词。",
+        "keywords": "3-5 个关键词，按学科范围从大到小排列。",
+        "figures": "插图须自明，全文统一编号；优先提供 emf/pdf/fig/eps/visio/ppt 等矢量图，无文字位图建议 600 dpi；图中文字最终印刷 8 pt、上下标 5 pt；子图须有子图题。",
+        "tables": "采用三线表，单元格内容居中，同类数值小数位一致。",
+        "math": "复杂公式和参量使用 MathType，不使用表格或图片插入公式；单字母变量斜体，常量、单位、数字和标点正体，矩阵/矢量粗体。",
+        "references": "按正文引用顺序编号；一般不少于 15 条；中文文献须同时给出英文信息；近两年文献占比不少于 30%；有 DOI 尽量提供。",
+        "length": "研究型和数据论文一般 12 页内，综述型 18 页内；超过 25 页须联系编辑部。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.5, "margin_bottom_cm": 2.5, "margin_left_cm": 2.5, "margin_right_cm": 2.5, "columns": 1},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Euclid", "size_pt": 10.5, "line_spacing": 1.0, "alignment": "justify", "first_line_chars": 2},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 16, "bold": true, "alignment": "center"},
+          "author": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Euclid", "size_pt": 10.5, "line_spacing": 1.0, "first_line_chars": 0},
+          "keywords": {"font_cn": "宋体", "font_en": "Euclid", "size_pt": 10.5, "line_spacing": 1.0, "first_line_chars": 0},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 12, "bold": true, "alignment": "left"},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 10.5, "bold": true, "alignment": "left"},
+          "heading3": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 10.5, "bold": true, "alignment": "left"},
+          "caption": {"font_cn": "宋体", "font_en": "Euclid", "size_pt": 8, "alignment": "center"},
+          "reference": {"font_cn": "宋体", "font_en": "Euclid", "size_pt": 9, "line_spacing": 1.0, "hanging_indent_chars": 2},
+          "table": {"font_cn": "宋体", "font_en": "Euclid", "size_pt": 9, "alignment": "center"},
+          "formula": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5, "alignment": "center"}
+        },
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true},
+        "tables": {"center": true, "apply_cell_font": true},
+        "formulas": {"engine": "MathType", "require_mathType": true}
+      },
+      "manual_review": ["英文长摘要 800-1200 词需人工撰写或翻译。", "投稿前上传版权声明及保密审查证明。", "矢量图、600dpi 位图和参考文献英文对照需单独整理。"]
+    },
+    {
+      "id": "dgjsxb",
+      "name": "电工技术学报",
+      "short_name": "电工技术学报",
+      "publisher": "中国电工技术学会",
+      "disciplines": ["电气工程", "电机", "电力电子", "电力系统", "高电压"],
+      "region": "中国",
+      "aliases": ["Transactions of China Electrotechnical Society", "TCES"],
+      "official_guide_url": "https://dgjsxb.ces-transaction.com/CN/column/column107.shtml",
+      "template_url": "https://dgjsxb.ces-transaction.com/",
+      "source_urls": ["https://dgjsxb.ces-transaction.com/CN/column/column107.shtml", "https://www.ces-transaction.com/"],
+      "retrieved_at": "2026-12-03T20:10:00+08:00",
+      "verification_status": "official_page_fetched",
+      "requirements": {
+        "file_format": "投稿指南写明上传 Word（*.doc）文档；当前系统可能支持 docx，执行前以投稿系统为准。",
+        "anonymous": "上传匿名稿，去掉作者信息、单位信息、基金项目信息等。",
+        "abstract_keywords": "正文前加 5 个以内关键词和约 300 字摘要。",
+        "references": "参考文献 15 条以上，反映学科近年发展。",
+        "figures": "须含高质量照片和曲线图，建议用 Origin 制图后拷入文档，黑白图；具体模板和分辨率以官网下载模板为准。",
+        "authors": "作者人数原则上控制在 5 人以内，严禁无关人员挂名；通讯作者由投稿时指定。",
+        "funding": "省部级以上基金项目请注明基金号并放入 Acknowledgement。",
+        "template": "排版格式参考网站首页下载内容。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.5, "margin_bottom_cm": 2.5, "margin_left_cm": 2.5, "margin_right_cm": 2.5, "columns": 1},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5, "line_spacing": 1.25, "alignment": "justify", "first_line_chars": 2},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 18, "bold": true, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5, "line_spacing": 1.25},
+          "keywords": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 13, "bold": true},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 12, "bold": true},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
+        },
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["匿名稿需删除作者、单位、基金和页眉页脚信息。", "从官网下载最新 Word 模板并核对字号、图表和参考文献格式。"]
+    },
+    {
+      "id": "aas-zidonghua",
+      "name": "自动化学报",
+      "short_name": "自动化学报",
+      "publisher": "中国科学院自动化研究所、中国自动化学会",
+      "disciplines": ["自动化", "控制", "机器人", "人工智能", "模式识别"],
+      "region": "中国",
+      "aliases": ["Acta Automatica Sinica", "AAS"],
+      "official_guide_url": "http://aas.net.cn/news/tgxz.htm",
+      "template_url": "https://www.aas.net.cn/news/lunwenmoban.htm",
+      "source_urls": [
+        "http://aas.net.cn/news/tgxz.htm",
+        "https://www.aas.net.cn/news/lunwenmoban.htm",
+        "https://www.aas.net.cn/cn/article/pdf/preview/16589.pdf"
+      ],
+      "retrieved_at": "2026-12-03T20:10:00+08:00",
+      "verification_status": "official_page_fetched",
+      "requirements": {
+        "initial_submission": "初次投稿无需使用期刊模板，可按任意便于审稿的模板排版；系统上传 PDF 稿件。",
+        "double_blind": "双盲审稿，投稿前删除页眉页脚、标题下方、尾注、论文最后和文件名中的姓名、单位、基金号等作者信息。",
+        "language": "接收中文语种稿件，不接受任何语种翻译稿。",
+        "length": "一般定稿论文不超过 6000 字，短文不超过 3000 字；重要长论文可稍长并在投稿时注明。",
+        "abstract": "论文摘要一般 200 字以内，短文约 100 字；首页含中英文标题、作者、单位、地址、邮箱、电话、摘要和关键词。",
+        "keywords": "3-5 个关键词，中英文对应一致，关键词后不加句号。",
+        "numbering": "公式、图、表分别用阿拉伯数字全文统一编号。",
+        "figures": "定稿模板要求仿真图可转 EPS；灰度图 600 dpi；单栏图宽约 8cm，通栏图宽约 16cm；图中文字英文 Times New Roman、中文宋体，字号约 8pt。",
+        "final_template": "录用后下载 Word 或 LaTeX 模板，公式要求可编辑。",
+        "ai_policy": "不接受 AI 工具作为署名作者；AI 辅助须按要求审查核实并标注工具、版本、时间、过程和作用。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.5, "margin_bottom_cm": 2.5, "margin_left_cm": 2.5, "margin_right_cm": 2.5, "columns": 1},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5, "line_spacing": 1.25, "alignment": "justify", "first_line_chars": 2},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 16, "bold": true, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9.5, "line_spacing": 1.15},
+          "keywords": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9.5},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 12, "bold": true},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 11, "bold": true},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
+        },
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["初投 PDF 前必须完成双盲匿名化。", "录用后再按官方 Word/LaTeX 模板和可编辑公式要求定稿。"]
+    },
+    {
+      "id": "csee-jpes",
+      "name": "CSEE Journal of Power and Energy Systems",
+      "short_name": "CSEE JPES",
+      "publisher": "中国电机工程学会",
+      "disciplines": ["电力系统", "能源系统", "电力电子", "新能源"],
+      "region": "国际",
+      "aliases": ["CSEE JPES", "CSEE Journal of Power and Energy Systems"],
+      "official_guide_url": "https://www.csee.org.cn/english/InformationForAuthors/",
+      "template_url": "https://www.csee.org.cn/english/InformationForAuthors/",
+      "source_urls": ["https://www.csee.org.cn/english/InformationForAuthors/"],
+      "retrieved_at": "2026-12-03T20:10:00+08:00",
+      "verification_status": "official_search_snippet",
+      "requirements": {
+        "template": "官方提供 regular paper 和 rapid communication 的 Word 模板，模板包含桌面出版格式、字号、字体、公式、单位、图表、参考文献、缩写和作者简介规则。",
+        "figures": "照片应彩色；图表、公式和单位须按 Authors Kit 处理。",
+        "references": "按 CSEE JPES 模板和 Authors Kit 的参考文献样式执行。",
+        "language": "英文期刊，投稿前需完成专业英语润色。",
+        "note": "执行前应重新抓取官方 Authors Kit 和 Word 模板，提取具体字号与参考文献格式。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.2, "margin_bottom_cm": 2.2, "margin_left_cm": 2.2, "margin_right_cm": 2.2, "columns": 1},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5, "line_spacing": 1.25, "alignment": "justify"},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 18, "bold": true, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9.5},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 12, "bold": true},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 11, "bold": true},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8.5},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8.5, "hanging_indent_chars": 2}
+        },
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["下载 CSEE JPES 官方 Word 模板并运行 extract-template；核对公式、作者简介和参考文献。"]
+    },
+    {
+      "id": "csee-dianji",
+      "name": "中国电机工程学报",
+      "short_name": "中国电机工程学报",
+      "publisher": "中国电机工程学会",
+      "disciplines": ["电力系统", "发电及动力工程", "电工电机", "新能源"],
+      "region": "中国",
+      "aliases": ["Proceedings of the CSEE", "电机工程学报"],
+      "official_guide_url": "https://www.csee.org.cn/portal/xpxhqksy/20250430/29733.html",
+      "template_url": "http://ntps.epri.sgcc.com.cn/djgcxb",
+      "source_urls": [
+        "https://www.csee.org.cn/portal/xpxhqksy/20250430/29733.html",
+        "https://www.csee.org.cn/portal/xfptzgg/20250303/34592.html",
+        "http://ntps.epri.sgcc.com.cn/djgcxb"
+      ],
+      "retrieved_at": "2026-12-03T20:10:00+08:00",
+      "verification_status": "official_search_snippet",
+      "requirements": {
+        "language": "只接收中文原创文章，须通过期刊同行评议。",
+        "introduction": "引言应明晰研究目的、国内外背景、现有研究评述、本文观点和总体研究思路；专题征稿通知中曾要求引言不少于 1000 字，常规投稿以最新投稿指南为准。",
+        "length": "专题征稿通知曾建议全文不超过 8000 字（含图表），常规论文以官网最新要求为准。",
+        "submission": "通过期刊官网投稿系统提交，投稿栏目按当期要求选择。",
+        "note": "官网期刊简介页未完整列出字号和模板；执行前必须从投稿系统或官网下载最新模板与投稿须知。"
+      },
+      "profile_overrides": {
+        "page": {"width_cm": 21.0, "height_cm": 29.7, "margin_top_cm": 2.5, "margin_bottom_cm": 2.5, "margin_left_cm": 2.5, "margin_right_cm": 2.5, "columns": 1},
+        "styles": {
+          "normal": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5, "line_spacing": 1.5, "alignment": "justify", "first_line_chars": 2},
+          "title": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 18, "bold": true, "alignment": "center"},
+          "abstract": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5},
+          "heading1": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 13, "bold": true},
+          "heading2": {"font_cn": "黑体", "font_en": "Times New Roman", "size_pt": 12, "bold": true},
+          "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
+          "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
+        },
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true}
+      },
+      "manual_review": ["从 ntps.epri.sgcc.com.cn/djgcxb 下载最新模板；核对引言字数、全文页数、参考文献和图表规范。"]
+    }
+  ]
+}
