@@ -116,7 +116,16 @@
     "max_height_cm": 20.0,
     "center": true,
     "keep_ratio": true,
-    "shrink_only": true
+    "shrink_only": false,
+    "allow_enlarge": true,
+    "target_width_ratio": 0.92,
+    "max_enlarge_ratio": 1.15,
+    "min_print_dpi": 150,
+    "boundary_tolerance_cm": 0.15,
+    "caption_reserve_cm": 1.0,
+    "paragraph_space_before_pt": 3,
+    "paragraph_space_after_pt": 6,
+    "keep_with_next": true
   },
   "tables": {"center": true, "apply_cell_font": true},
   "formulas": {
@@ -128,6 +137,19 @@
   }
 }
 ```
+
+图片字段说明：
+
+- `max_width_cm`、`max_height_cm`：图片硬边界；脚本还会结合页面、页边距和分栏数计算实际版心，避免超出边界。
+- `keep_ratio`：默认保持宽高比，禁止拉伸变形。
+- `shrink_only`：为 `true` 时只缩小不放大；为 `false` 且 `allow_enlarge=true` 时，可在分辨率足够的前提下适度放大。
+- `target_width_ratio`：图片希望达到的版心宽度比例，默认 `0.92`。
+- `max_enlarge_ratio`：单次放大上限，默认 `1.15`，避免低清图片被过度放大。
+- `min_print_dpi`：允许放大的最低打印分辨率；矢量图不受此限制。
+- `boundary_tolerance_cm`：版心边界安全余量，防止图片贴边。
+- `caption_reserve_cm`：为图题和段间距预留的高度。
+- `paragraph_space_before_pt`、`paragraph_space_after_pt`：图片段落间距。
+- `keep_with_next`：尽量让图片与后续图题保持在同一页。
 
 公式必须走 MathType。若本机没有 MathType，不得把 Word 原生公式、图片公式或纯文本公式标记为已完成。
 

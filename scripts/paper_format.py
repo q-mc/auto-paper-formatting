@@ -180,7 +180,16 @@ DEFAULT_PROFILE = {
         "max_height_cm": 20.0,
         "center": True,
         "keep_ratio": True,
-        "shrink_only": True,
+        "shrink_only": False,
+        "allow_enlarge": True,
+        "target_width_ratio": 0.92,
+        "max_enlarge_ratio": 1.15,
+        "min_print_dpi": 150,
+        "boundary_tolerance_cm": 0.15,
+        "caption_reserve_cm": 1.0,
+        "paragraph_space_before_pt": 3,
+        "paragraph_space_after_pt": 6,
+        "keep_with_next": True,
     },
     "tables": {"center": True, "apply_cell_font": True},
     "formulas": {
@@ -516,36 +525,131 @@ def apply_paragraphs(doc: Document, profile: dict[str, Any], changes: list[dict[
             })
 
 
+def figure_content_limits(doc: Document, profile: dict[str, Any], cfg: dict[str, Any]) -> tuple[int, int, float, float]:
+    page = profile.get("page", {})
+    if page:
+        page_w = float(page.get("width_cm", 21.0))
+        page_h = float(page.get("height_cm", 29.7))
+        top = float(page.get("margin_top_cm", 2.54))
+        bottom = float(page.get("margin_bottom_cm", 2.54))
+        left = float(page.get("margin_left_cm", 3.17))
+        right = float(page.get("margin_right_cm", 3.17))
+        columns = max(1, int(page.get("columns", 1) or 1))
+        column_space = float(page.get("column_space_cm", 0.65)) if columns > 1 else 0.0
+        available_w = max(1.0, page_w - left - right - (columns - 1) * column_space) / columns
+        available_h = max(1.0, page_h - top - bottom)
+    else:
+        section = doc.sections[0]
+        available_w = section.page_width.cm - section.left_margin.cm - section.right_margin.cm
+        available_h = section.page_height.cm - section.top_margin.cm - section.bottom_margin.cm
+
+    tolerance = float(cfg.get("boundary_tolerance_cm", 0.15))
+    caption_reserve = float(cfg.get("caption_reserve_cm", 1.0))
+    max_w_cm = min(float(cfg.get("max_width_cm", available_w)), available_w - tolerance)
+    max_h_cm = min(float(cfg.get("max_height_cm", available_h - caption_reserve)), available_h - caption_reserve)
+    return int(Cm(max_w_cm)), int(Cm(max_h_cm)), max_w_cm, max_h_cm
+
+
+def inline_image_dpi(shape: Any, target_width_cm: float) -> float | None:
+    try:
+        image = shape.image
+    except Exception:
+        return None
+    content_type = str(getattr(image, "content_type", "")).lower()
+    if any(token in content_type for token in ("svg", "emf", "wmf", "vector")):
+        return 10000.0
+    px_width = getattr(image, "px_width", None)
+    if not px_width:
+        return None
+    return float(px_width) / max(target_width_cm, 0.1) * 2.54
+
+
+def adjust_inline_figure_paragraph(shape: Any, doc: Document, cfg: dict[str, Any], changes: list[dict[str, Any]], index: int) -> None:
+    if not cfg.get("center", True):
+        return
+    paragraph_el = shape._inline.getparent()
+    while paragraph_el is not None and not paragraph_el.tag.endswith("}p"):
+        paragraph_el = paragraph_el.getparent()
+    if paragraph_el is None:
+        return
+
+    paragraph = Paragraph(paragraph_el, doc)
+    if paragraph.text.strip():
+        return
+
+    before = {
+        "alignment": str(paragraph.alignment),
+        "first_line_indent_cm": round(paragraph.paragraph_format.first_line_indent.cm, 3) if paragraph.paragraph_format.first_line_indent is not None else None,
+        "space_before_pt": paragraph.paragraph_format.space_before.pt if paragraph.paragraph_format.space_before is not None else None,
+        "space_after_pt": paragraph.paragraph_format.space_after.pt if paragraph.paragraph_format.space_after is not None else None,
+    }
+    paragraph.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    paragraph.paragraph_format.first_line_indent = 0
+    if cfg.get("paragraph_space_before_pt") is not None:
+        paragraph.paragraph_format.space_before = Pt(float(cfg["paragraph_space_before_pt"]))
+    if cfg.get("paragraph_space_after_pt") is not None:
+        paragraph.paragraph_format.space_after = Pt(float(cfg["paragraph_space_after_pt"]))
+    if cfg.get("keep_with_next", True):
+        paragraph.paragraph_format.keep_with_next = True
+
+    after = {
+        "alignment": str(paragraph.alignment),
+        "first_line_indent_cm": round(paragraph.paragraph_format.first_line_indent.cm, 3) if paragraph.paragraph_format.first_line_indent is not None else None,
+        "space_before_pt": paragraph.paragraph_format.space_before.pt if paragraph.paragraph_format.space_before is not None else None,
+        "space_after_pt": paragraph.paragraph_format.space_after.pt if paragraph.paragraph_format.space_after is not None else None,
+    }
+    if before != after:
+        changes.append({
+            "category": "figure_position",
+            "location": f"inline_shape:{index}:paragraph",
+            "before": json.dumps(before, ensure_ascii=False),
+            "after": json.dumps(after, ensure_ascii=False),
+            "reason": "图片段落居中、清除首行缩进并统一段间距，使图片与题注排版更美观",
+            "status": "applied",
+        })
+
+
 def adjust_figures(doc: Document, profile: dict[str, Any], changes: list[dict[str, Any]]) -> None:
     cfg = profile.get("figures", {})
-    max_w = parse_length(cfg.get("max_width_cm", 14.5))
-    max_h = parse_length(cfg.get("max_height_cm", 20.0))
+    max_w, max_h, max_w_cm, _ = figure_content_limits(doc, profile, cfg)
+    allow_enlarge = cfg.get("allow_enlarge", True) and not cfg.get("shrink_only", False)
+    target_w_cm = max_w_cm * float(cfg.get("target_width_ratio", 0.92))
+
     for index, shape in enumerate(doc.inline_shapes):
         before = {"width_cm": round(shape.width.cm, 3), "height_cm": round(shape.height.cm, 3)}
-        scale = min(max_w / shape.width, max_h / shape.height, 1.0 if cfg.get("shrink_only", True) else 99.0)
+        current_w_cm = shape.width.cm
+        hard_scale = min(max_w / shape.width, max_h / shape.height, 1.0)
+        scale = hard_scale
+
+        if allow_enlarge and hard_scale >= 1.0 and current_w_cm < target_w_cm:
+            dpi = inline_image_dpi(shape, target_w_cm)
+            if dpi is not None and dpi >= float(cfg.get("min_print_dpi", 150)):
+                enlarge_scale = min(
+                    target_w_cm / current_w_cm,
+                    max_h / shape.height,
+                    float(cfg.get("max_enlarge_ratio", 1.15)),
+                )
+                scale = max(scale, enlarge_scale)
+
         if cfg.get("keep_ratio", True):
             shape.width = int(shape.width * scale)
             shape.height = int(shape.height * scale)
         else:
             shape.width = min(shape.width, max_w)
             shape.height = min(shape.height, max_h)
+
         after = {"width_cm": round(shape.width.cm, 3), "height_cm": round(shape.height.cm, 3)}
         if before != after:
+            reason = "等比缩放图片以适配版心并避免超页" if scale <= 1.0 else "在分辨率允许时适度放大图片，使版面更饱满"
             changes.append({
                 "category": "figure_size",
                 "location": f"inline_shape:{index}",
                 "before": json.dumps(before, ensure_ascii=False),
                 "after": json.dumps(after, ensure_ascii=False),
-                "reason": "等比缩放图片以适配版心并避免超页",
+                "reason": reason,
                 "status": "applied",
             })
-        if cfg.get("center", True):
-            paragraph = shape._inline.getparent()
-            while paragraph is not None and not paragraph.tag.endswith("}p"):
-                paragraph = paragraph.getparent()
-            if paragraph is not None:
-                p = Paragraph(paragraph, doc)
-                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        adjust_inline_figure_paragraph(shape, doc, cfg, changes, index)
 
     for index, anchor in enumerate(doc.element.body.iter(qn("wp:anchor"))):
         extent = anchor.find(qn("wp:extent"))
@@ -553,7 +657,7 @@ def adjust_figures(doc: Document, profile: dict[str, Any], changes: list[dict[st
             continue
         before = {"width_cm": round(int(extent.get("cx")) / 360000, 3), "height_cm": round(int(extent.get("cy")) / 360000, 3)}
         cx, cy = int(extent.get("cx")), int(extent.get("cy"))
-        scale = min(max_w / cx, max_h / cy, 1.0 if cfg.get("shrink_only", True) else 99.0)
+        scale = min(max_w / cx, max_h / cy, 1.0)
         extent.set("cx", str(int(cx * scale)))
         extent.set("cy", str(int(cy * scale)))
         after = {"width_cm": round(int(extent.get("cx")) / 360000, 3), "height_cm": round(int(extent.get("cy")) / 360000, 3)}
@@ -563,7 +667,7 @@ def adjust_figures(doc: Document, profile: dict[str, Any], changes: list[dict[st
                 "location": f"floating_anchor:{index}",
                 "before": json.dumps(before, ensure_ascii=False),
                 "after": json.dumps(after, ensure_ascii=False),
-                "reason": "等比缩放浮动图片以适配版心",
+                "reason": "等比缩放浮动图片以适配版心；浮动位置需人工确认是否遮挡文字",
                 "status": "applied",
             })
 

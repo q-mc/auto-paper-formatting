@@ -58,7 +58,7 @@
           "table": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8, "alignment": "center"},
           "formula": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10, "alignment": "center"}
         },
-        "figures": {"max_width_cm": 8.2, "max_height_cm": 22.0, "center": true, "keep_ratio": true, "shrink_only": true},
+        "figures": {"max_width_cm": 8.2, "max_height_cm": 22.0, "center": true, "keep_ratio": true, "shrink_only": false},
         "tables": {"center": true, "apply_cell_font": true},
         "formulas": {"engine": "MathType", "require_mathType": true}
       },
@@ -104,7 +104,7 @@
           "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8},
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8, "hanging_indent_chars": 2}
         },
-        "figures": {"max_width_cm": 8.2, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 8.2, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["下载 IEEE Access 官方模板并核对作者简介、ORCID、AI 披露和投稿系统关键词。"]
     },
@@ -144,7 +144,7 @@
           "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8},
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8, "hanging_indent_chars": 2}
         },
-        "figures": {"max_width_cm": 8.2, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 8.2, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["选择具体 TIE/TII/TPEL 等期刊后，必须重新抓取该刊指南并下载官方模板；本条目只作为 IEEE 家族保守默认。"]
     },
@@ -181,7 +181,7 @@
           "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
         },
-        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["重新抓取 Elsevier GFA；按官方模板核对摘要、关键词、参考文献和图片要求。"]
     },
@@ -220,7 +220,7 @@
           "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
         },
-        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["重新抓取 Springer 投稿指南；下载期刊模板并核对参考文献、摘要和 AI 披露。"]
     },
@@ -262,7 +262,7 @@
           "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
         },
-        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["Nature 系列初稿不建议直接套用固定双栏模板；正式修改稿须按编辑要求排版。"]
     },
@@ -301,7 +301,7 @@
           "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
         },
-        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["初稿可将图文合并为不超过 3MB 的单文件；修改稿需按单栏、页码和独立图片要求重新整理。"]
     },
@@ -341,7 +341,7 @@
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8.5, "hanging_indent_chars": 2},
           "table": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8.5}
         },
-        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["修改稿阶段下载 MDPI Energies Word 模板并按模板重排；图片分辨率和参考文献样式需逐项核对。"]
     },
@@ -390,7 +390,7 @@
           "table": {"font_cn": "宋体", "font_en": "Euclid", "size_pt": 9, "alignment": "center"},
           "formula": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 10.5, "alignment": "center"}
         },
-        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true},
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": false},
         "tables": {"center": true, "apply_cell_font": true},
         "formulas": {"engine": "MathType", "require_mathType": true}
       },
@@ -431,7 +431,7 @@
           "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
         },
-        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["匿名稿需删除作者、单位、基金和页眉页脚信息。", "从官网下载最新 Word 模板并核对字号、图表和参考文献格式。"]
     },
@@ -476,7 +476,7 @@
           "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
         },
-        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["初投 PDF 前必须完成双盲匿名化。", "录用后再按官方 Word/LaTeX 模板和可编辑公式要求定稿。"]
     },
@@ -511,7 +511,7 @@
           "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8.5},
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 8.5, "hanging_indent_chars": 2}
         },
-        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 21.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["下载 CSEE JPES 官方 Word 模板并运行 extract-template；核对公式、作者简介和参考文献。"]
     },
@@ -550,7 +550,7 @@
           "caption": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9},
           "reference": {"font_cn": "宋体", "font_en": "Times New Roman", "size_pt": 9, "hanging_indent_chars": 2}
         },
-        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": true}
+        "figures": {"max_width_cm": 14.5, "max_height_cm": 22.0, "keep_ratio": true, "shrink_only": false}
       },
       "manual_review": ["从 ntps.epri.sgcc.com.cn/djgcxb 下载最新模板；核对引言字数、全文页数、参考文献和图表规范。"]
     }
