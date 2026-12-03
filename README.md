@@ -1,6 +1,6 @@
 # 自动排版（auto-paper-formatting）
 
-一个面向学术论文 DOCX 的 Doubao/豆包 Agent Skill。它可以按用户给定格式要求、DOCX 模板或期刊名称排版论文，支持期刊选择窗口、IEEE/Elsevier/Springer/Nature/MDPI/中文核心期刊候选库、图表安全缩放、MathType 公式流程、病句精确修订和 DOCX 修改报告。
+一个面向学术论文 DOCX 的 Agent Skill。它可以按用户给定格式要求、DOCX 模板或期刊名称排版论文，支持期刊选择窗口、IEEE/Elsevier/Springer/Nature/MDPI/中文核心期刊候选库、图表安全缩放、MathType 公式流程、病句精确修订和 DOCX 修改报告。
 
 ## 功能
 
@@ -53,7 +53,7 @@ auto-paper-formatting/
 git clone https://github.com/q-mc/auto-paper-formatting.git
 ```
 
-然后把克隆目录复制或软链接到豆包用户技能目录：
+然后把克隆目录复制或软链接到用户技能目录：
 
 ```text
 Windows:
@@ -63,7 +63,7 @@ macOS/Linux:
 ~/.doubao/agent_mode/workspace/.user_skills/auto-paper-formatting
 ```
 
-重启豆包或重新加载技能后，在对话中上传论文并说“使用自动排版”即可。
+重新加载技能后，在对话中上传论文并说“使用自动排版”即可。
 
 ### Python 依赖
 
@@ -79,7 +79,7 @@ python -m pip install -r requirements.txt
 
 没有 MathType 时，技能仍可完成版式、图表、文字和报告流程，但公式会在报告中标记为 `manual_required`。
 
-## 在豆包中使用
+## 使用方法
 
 1. 上传 `.docx` 论文。
 2. 输入例如：
